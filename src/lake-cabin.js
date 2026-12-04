@@ -589,11 +589,13 @@ export function createCabinInterior() {
   log2.rotation.set(-0.78, -0.25, -0.18);
   hearth.add(log1, log2);
 
-  // The flame: one square plane at the mouth of the firebox, facing south. The camera always looks
-  // from the south (CAM_OFFSET in main.js), so it sees the fire whole; the stone side would hide
-  // anything deeper in, and planes facing east were seen edge-on
+  // The flame: one square plane facing south, its base on the front end of the logs at the mouth of
+  // the firebox. The camera always looks from the south and from above (CAM_OFFSET in main.js, 38 up
+  // and 42 back), so the stone side would hide anything deeper in and planes facing east were seen
+  // edge-on. Tilted back toward the camera (atan(38 / 42) ≈ 0.74), the fire stands upright on screen
   const flame = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 2.4)), matFlame);
-  flame.position.set(0.95, 1.85, 0);
+  flame.position.set(0.6, 2.0, 0);
+  flame.rotation.x = -Math.atan2(38, 42);
   hearth.add(flame);
   // Swap in the fire sheet once it loads
   let fireSheet = null;
